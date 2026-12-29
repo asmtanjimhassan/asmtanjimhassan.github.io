@@ -76,3 +76,8 @@ h1.post{font-size:clamp(2rem,4.5vw,3.4rem)}
 #grid a:nth-child(3n+2):not(:has(img)){aspect-ratio:3/2}
 #grid a:nth-child(5n):not(:has(img)){aspect-ratio:1}
 #grid img{display:block;height:auto}
+
+.cards>div{display:flex;flex-direction:column;align-items:flex-start}
+.cards>div>.btn{margin-top:auto}
+.big>div:only-child p{max-width:none}
+.banner .wrap:has(h1.post){width:min(100% - 3rem,980px)}

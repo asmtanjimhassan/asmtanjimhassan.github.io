@@ -1,1 +1,165 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | A. S. M. Tanjim Hassan</title><link rel="icon" href="favicon.svg"><meta property="og:title" content="Projects | A. S. M. Tanjim Hassan"><meta property="og:description" content="Computational biology, single-cell omics and photography."><meta property="og:image" content="https://asmtanjimhassan.github.io/preview.png"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap bar"><a class="logo" href="index.html">Tanjim Hassan</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button><nav id="nav"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="awards.html">Awards</a><a href="activities.html">Activities</a><a href="gallery.html">Photography</a><a href="contact.html">Contact</a></nav></div></header><main><div class="banner"><div class="wrap"><h1>Projects</h1><p>Research, tools and pipelines, with the skills behind them.</p></div></div><section class=""><div class="wrap"><h2>Research experience</h2><div class="row"><p class="when">Nov 2025 – present</p><div><h3>Research Assistant</h3><p>Epigenetics and Bioinformatics Research Lab, Dhaka. Developed a CLI and GUI tool for drug repurposing on LINCS L1000 connectivity mapping.</p></div></div></div></section><section class=""><div class="wrap"><h2>Contributions</h2><div class="cases"><article><h3>STARLINCS</h3><p>Compares a gene signature with LINCS drug perturbation profiles using GSEA, then ranks drugs that may mimic or reverse it. Graphical and command-line interfaces.</p><p class="tools">Python, GSEA, LINCS L1000</p><a class="btn alt" href="https://github.com/epigen-bioinfolab/STARLINCS">View repository</a> <a class="btn" href="posts/starlincs/index.html">View more</a></article><article><h3>PLUTON (beta)</h3><p>An automated pipeline that takes cell-free DNA reads and reports fetal sex and chromosomal copy-number changes for non-invasive prenatal testing. Research use only.</p><p class="tools">Python, Bowtie 2, SAMtools</p><a class="btn alt" href="https://github.com/epigen-bioinfolab/PLUTON_beta">View repository</a> <a class="btn" href="posts/pluton/index.html">View more</a></article><article><h3>Daedalus</h3><p>A resource-aware workflow orchestrator for single-cell analysis across projects on HPC clusters. Best Overall Project, St. Jude Biohackathon 2026.</p><p class="tools">HPC, single-cell RNA-seq</p><a class="btn alt" href="https://github.com/asmtanjimhassan/daedalus">View repository</a> <a class="btn" href="posts/daedalus/index.html">View more</a></article><article><h3>Single-cell RNA-seq pipeline</h3><p>From quality control and doublet detection through clustering, integration, trajectories and pathway analysis.</p><p class="tools">R, Seurat, SingleR, Monocle3</p><a class="btn alt" href="https://github.com/asmtanjimhassan/scRNA-seq-R-pipeline">View repository</a> <a class="btn" href="posts/scrna-pipeline/index.html">View more</a></article><article><h3>Viral miRNA in severe dengue</h3><p>Identified 70 putative miRNAs in serotypes 1 and 3 and predicted their targets among genes down-regulated in patient monocytes.</p><p class="tools">miRNA and target prediction</p><p><em>Research project</em></p> <a class="btn" href="posts/dengue-mirna/index.html">View more</a></article><article><h3>go-tunnel</h3><p>Self-hosted file sharing from your own computer, with passwords, resumable downloads and expiring links.</p><p class="tools">Go</p><a class="btn alt" href="https://github.com/asmtanjimhassan/go-tunnel">View repository</a> <a class="btn" href="posts/go-tunnel/index.html">View more</a></article><article><h3>The Daily Keep</h3><p>An offline bookmark manager and grad school application tracker with a newspaper-style interface.</p><p class="tools">Python</p><a class="btn alt" href="https://github.com/asmtanjimhassan/the-daily-keep">View repository</a> <a class="btn" href="posts/daily-keep/index.html">View more</a></article></div></div></section><section class="tint skills"><div class="wrap"><h2>Skills</h2><div class="cards"><div><h3>Transcriptomics</h3><p>Single-cell and bulk RNA-seq, Seurat, DESeq2, clusterProfiler, GSEA, salmon, FastQC.</p></div><div><h3>Programming</h3><p>Python, R, shell, NumPy, pandas, Biopython, tidyverse.</p></div><div><h3>Machine learning</h3><p>Linear and logistic regression with scikit-learn.</p></div><div><h3>Lab and web</h3><p>Animal cell culture, biosafety, HTML and CSS.</p></div></div></div></section></main><footer><div class="wrap"><div class="fcols"><div><p class="logo">Tanjim Hassan</p><p>Computational biology, single-cell omics and photography from Dhaka, Bangladesh.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="activities.html">Activities</a><a href="gallery.html">Photography</a><a href="contact.html">Contact</a></div><div><h3>Connect</h3><a href="https://github.com/asmtanjimhassan">GitHub</a><a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a><a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a><a href="mailto:asmtanjimhassan@gmail.com">Email</a></div></div><div class="fbase"><span>© 2026 A. S. M. Tanjim Hassan</span><a href="#">Back to top</a></div></div></footer><script>menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects | A. S. M. Tanjim Hassan</title>
+  <link rel="icon" href="favicon.svg">
+  <meta property="og:title" content="Projects | A. S. M. Tanjim Hassan">
+  <meta property="og:description" content="Computational biology, single-cell omics and photography.">
+  <meta property="og:image" content="https://asmtanjimhassan.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="index.html">Tanjim Hassan</a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current=page>Projects</a>
+        <a href="awards.html">Awards</a>
+        <a href="activities.html">Activities</a>
+        <a href="gallery.html">Photography</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="banner">
+      <div class="wrap">
+        <h1>Projects</h1>
+        <p>Research contributions, tools and pipelines.</p>
+      </div>
+    </div>
+
+    <section class="">
+      <div class="wrap">
+        <h2>Research experience</h2>
+        <div class="row">
+          <p class="when">Nov 2025 – present</p>
+          <div>
+            <h3>Research Assistant</h3>
+            <p>Epigenetics and Bioinformatics Research Lab, Dhaka. At the Epigen BioInfo Lab I worked on STARLINCS, a transcriptome-based drug repurposing framework, and PLUTON, a non-invasive prenatal testing pipeline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="">
+      <div class="wrap">
+        <h2>Contributions</h2>
+        <div class="cases">
+
+          <article>
+            <h3>STARLINCS</h3>
+            <p>Signature-driven Transcriptome Alignment for Repurposing LINCS: Compare query against LINCS profiles to find compounds that reverse or mimic a signature, with organ-specific references.</p>
+            <p class="tools">Epigen BioInfo Lab<br>Python, GSEA, LINCS L1000</p>
+            <a class="btn alt" href="https://github.com/epigen-bioinfolab/STARLINCS">View repository</a>
+            <a class="btn" href="posts/starlincs/index.html">View more</a>
+          </article>
+
+          <article>
+            <h3>PLUTON (beta)</h3>
+            <p>Automated non-invasive prenatal testing pipeline, from cell-free DNA reads to fetal sex and copy-number screening.</p>
+            <p class="tools">Epigen BioInfo Lab<br>Bowtie 2, SAMtools, WisecondorX</p>
+            <a class="btn alt" href="https://github.com/epigen-bioinfolab/PLUTON_beta">View repository</a>
+            <a class="btn" href="posts/pluton/index.html">View more</a>
+          </article>
+
+          <article>
+            <h3>Daedalus</h3>
+            <p>Resource-Aware Workflow Orchestration for Scalable Single-Cell RNA-seq Analysis on HPC. My part was biological validation against the established SNAP pipeline.</p>
+            <p class="tools">St. Jude BioHackathon<br>WDL, Sprocket, HPC</p>
+            <a class="btn alt" href="https://github.com/asmtanjimhassan/daedalus">View repository</a>
+            <a class="btn" href="posts/daedalus/index.html">View more</a>
+          </article>
+
+          <article>
+            <h3>Single-cell RNA-seq pipeline</h3>
+            <p>From quality control and doublet detection through clustering, integration, trajectories and pathway analysis.</p>
+            <p class="tools">Independent project<br>R, Seurat, SingleR, Monocle3</p>
+            <a class="btn alt" href="https://github.com/asmtanjimhassan/scRNA-seq-R-pipeline">View repository</a>
+            <a class="btn" href="posts/scrna-pipeline/index.html">View more</a>
+          </article>
+
+          <article>
+            <h3>go-tunnel</h3>
+            <p>Shares large files straight from your own computer through a public link, with password protection and resumable downloads.</p>
+            <p class="tools">Independent project<br>Go</p>
+            <a class="btn alt" href="https://github.com/asmtanjimhassan/go-tunnel">View repository</a>
+            <a class="btn" href="posts/go-tunnel/index.html">View more</a>
+          </article>
+
+          <article>
+            <h3>The Daily Keep</h3>
+            <p>A local-first bookmark manager and graduate application tracker with a newspaper-style interface.</p>
+            <p class="tools">Independent project<br>Python</p>
+            <a class="btn alt" href="https://github.com/asmtanjimhassan/the-daily-keep">View repository</a>
+            <a class="btn" href="posts/daily-keep/index.html">View more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <div class="cards">
+          <div>
+            <h3>Transcriptomics</h3>
+            <p>Single-cell and bulk RNA-seq, Seurat, DESeq2, clusterProfiler, GSEA, LINCS connectivity mapping.</p>
+          </div>
+          <div>
+            <h3>Genomics and workflows</h3>
+            <p>FastQC, MultiQC, Bowtie 2, SAMtools, WisecondorX, salmon, WDL, Sprocket, HPC.</p>
+          </div>
+          <div>
+            <h3>Programming</h3>
+            <p>Python, R, Go, shell, NumPy, pandas, Biopython, tidyverse, GUI and CLI tools.</p>
+          </div>
+          <div>
+            <h3>Lab, ML and web</h3>
+            <p>Animal cell culture, biosafety, regression with scikit-learn, HTML and CSS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div>
+          <p class="logo">Tanjim Hassan</p>
+          <p>Computational biology, single-cell omics and photography from Dhaka, Bangladesh.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="awards.html">Awards</a>
+          <a href="activities.html">Activities</a>
+          <a href="gallery.html">Photography</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <a href="https://github.com/asmtanjimhassan">GitHub</a>
+          <a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a>
+          <a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a>
+          <a href="mailto:asmtanjimhassan@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="fbase"><span>© 2026 A. S. M. Tanjim Hassan</span>
+        <a href="#">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script>menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))</script>
+</body>
+</html>
