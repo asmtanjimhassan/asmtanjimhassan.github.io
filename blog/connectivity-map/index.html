@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reading drugs through gene expression | A. S. M. Tanjim Hassan</title>
+  <link rel="icon" href="../../favicon.svg">
+  <meta property="og:title" content="Reading drugs through gene expression">
+  <meta property="og:description" content="How connectivity mapping compares a disease signature with drug signatures.">
+  <meta property="og:image" content="https://asmtanjimhassan.github.io/blog/connectivity-map/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../../index.html">A. S. M. Tanjim Hassan</a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../../projects.html">Projects</a>
+        <a href="../../awards.html">Awards</a>
+        <a href="../../activities.html">Activities</a>
+        <a href="../../gallery.html">Photography</a>
+        <a href="../../blog.html" aria-current=page>Blog</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="wrap post">
+      <p class="meta">31 December 2026</p>
+      <h1>Reading drugs through gene expression</h1>
+      <p class="tags"><a href="../../blog.html?tag=Bioinformatics">Bioinformatics</a><a href="../../blog.html?tag=Drug repurposing">Drug repurposing</a><a href="../../blog.html?tag=Transcriptomics">Transcriptomics</a></p>
+      <img class="cover" src="../../blog/connectivity-map/banner.jpg" alt="">
+
+      <p>A disease changes which genes a cell switches on and off. A drug does too. Connectivity mapping asks a simple question: which drugs push those genes in the opposite direction?</p>
+      <h2>The idea</h2>
+      <p>The original Connectivity Map compared a query signature with expression profiles from drug-treated cells <a href="#ref1">[1]</a>. The L1000 platform later scaled this up by measuring about 1,000 landmark genes and inferring much of the rest <a href="#ref2">[2]</a>. Enrichment methods such as GSEA help score how strongly two signatures agree or oppose <a href="#ref3">[3]</a>.</p>
+      <h2>Read the results carefully</h2>
+      <p>A strong reversal score is a hypothesis, not proof that a drug works. The result depends on the cell line, dose and time point, so promising candidates still need experiments.</p>
+      <h2>References</h2>
+      <ol class="refs">
+        <li id="ref1">Lamb J. et al. (2006). The Connectivity Map. <em>Science</em> 313, 1929–1935.</li>
+        <li id="ref2">Subramanian A. et al. (2017). A next generation connectivity map: L1000 platform and the first 1,000,000 profiles. <em>Cell</em> 171, 1437–1452.</li>
+        <li id="ref3">Subramanian A. et al. (2005). Gene set enrichment analysis. <em>PNAS</em> 102, 15545–15550.</li>
+      </ol>
+
+      <p><a class="btn alt" href="../../blog.html">Back to Blog</a></p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div>
+          <p class="logo">A. S. M. Tanjim Hassan</p>
+          <p>Early-career researcher interested in single-cell omics, bioinformatics, immunology and cancer biology.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="../../index.html">Home</a>
+          <a href="../../projects.html">Projects</a>
+          <a href="../../awards.html">Awards</a>
+          <a href="../../activities.html">Activities</a>
+          <a href="../../gallery.html">Photography</a>
+          <a href="../../blog.html">Blog</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <a href="https://github.com/asmtanjimhassan">GitHub</a>
+          <a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a>
+          <a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a>
+          <a href="mailto:asmtanjimhassan@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="fbase">
+        <span>© 2026 A. S. M. Tanjim Hassan</span>
+        <a href="#">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))
+  </script>
+</body>
+</html>

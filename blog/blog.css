@@ -1,0 +1,20 @@
+.tags, .pages { display: flex; flex-wrap: wrap; gap: .5rem; max-width: none; }
+.tags a, .pages a { border: 1px solid var(--ink); padding: .2rem .8rem; text-decoration: none; font-size: .88rem; }
+.tags a:hover, .pages a:hover, .tags [aria-current], .pages [aria-current] { background: var(--red); border-color: var(--red); color: #fff; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2.5rem 1.75rem; margin-top: 2rem; }
+.posts a { text-decoration: none; }
+.posts img, .cover { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.posts img { margin-bottom: .75rem; transition: transform .3s, box-shadow .3s; }
+.posts a:hover img { transform: translateY(-5px); box-shadow: 8px 8px 0 var(--red); }
+.posts h3 { font-size: 1.3rem; }
+.pages { justify-content: center; margin-top: 3rem; }
+.post { max-width: 760px; padding-block: 3rem; }
+.post h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.post h2 { font-size: 1.6rem; margin: 2rem 0 1rem; }
+.post p, .post li { max-width: none; }
+.post p a, .post li a { color: var(--red); }
+.post figure { margin: 2rem 0; }
+.post figure img { display: block; width: 100%; height: auto; }
+.meta, figcaption { font-size: .9rem; color: #57524c; }
+.cover { margin: 1.5rem 0 2rem; }
+.refs { font-size: .93rem; margin-bottom: 2rem; }

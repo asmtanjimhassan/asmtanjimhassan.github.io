@@ -81,3 +81,41 @@ h1.post{font-size:clamp(2rem,4.5vw,3.4rem)}
 .cards>div>.btn{margin-top:auto}
 .big>div:only-child p{max-width:none}
 .banner .wrap:has(h1.post){width:min(100% - 3rem,980px)}
+
+/* Home hero */
+.home{position:relative;overflow:hidden;text-align:center;padding-block:clamp(4rem,10vw,7.5rem)}
+.home .contour{position:absolute;inset:0;width:100%;height:100%}
+.home .wrap{position:relative;text-shadow:0 0 18px #000,0 0 8px #000}
+.home h1{font-style:normal;font-size:clamp(2.5rem,6vw,4.8rem);max-width:15ch;margin:0 auto 1.5rem;text-wrap:balance}
+.home p{margin-inline:auto}
+.home .name{font-size:1.3rem;font-weight:600;margin-bottom:.25rem}
+.home .about{margin-bottom:0}
+.home .keys{border-bottom:1px solid var(--red);width:fit-content;max-width:100%;padding-bottom:.75rem;margin-block:.25rem 1.75rem}
+.actions{display:flex;justify-content:center;gap:.75rem;text-shadow:none}
+.actions .btn{background-color:var(--ink)}
+.actions .btn:not(.alt){background-color:var(--red)}
+@media(max-width:1180px),(hover:none){.home .contour{display:none}}
+@media(max-width:600px){.actions{gap:.4rem}.actions .btn{flex:1;padding:.6rem .25rem;font-size:.9rem;white-space:nowrap}.actions .long{display:none}.logo{font-size:1.1rem}}
+
+/* Home hero: one screen tall, cabinet on wide screens */
+.home{display:flex;align-items:center;min-height:calc(100svh - 76px);padding-block:2rem}
+.home h1{font-size:clamp(2rem,3.3vw,3.1rem);margin-bottom:1rem}
+.home .name{font-size:1.1rem}
+.home .about,.home .keys{font-size:.95rem}
+.home .wrap{text-shadow:none}
+@media(min-width:1181px) and (hover:hover){
+.home .wrap{display:block;order:1;width:520px;margin:0}
+.home{justify-content:center;gap:4rem}
+.home .bsc{order:2;width:min(540px,42vw);height:auto;max-height:calc(100svh - 140px)}}
+@media(max-width:1180px),(hover:none){.home .bsc{display:none}}
+
+/* Heatmap hover */
+.bsc rect,.bsc text{transition:opacity .2s,fill .2s,transform .2s}
+.bsc rect[width="38"]{transform-box:fill-box;transform-origin:center;cursor:crosshair}
+.bsc rect[width="38"]:hover{transform:scale(1.18);stroke:#f6f3ee;stroke-width:2}
+.bsc .dim{opacity:.25}
+.bsc text{cursor:default}
+.bsc .lit{fill:#ff4d6a;font-weight:600}
+
+/* Faint pattern on black areas. To soften or strengthen it, edit stroke-opacity in bg.svg */
+.home, .dark, footer { background-image: url("bg.svg"); }
