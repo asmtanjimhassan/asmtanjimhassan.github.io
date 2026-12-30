@@ -1,50 +1,205 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Photography | A. S. M. Tanjim Hassan</title><link rel="icon" href="favicon.svg"><meta property="og:title" content="Photography | A. S. M. Tanjim Hassan"><meta property="og:description" content="Computational biology, single-cell omics and photography."><meta property="og:image" content="https://asmtanjimhassan.github.io/preview.png"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
-#view{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(0,0,0,.96);color:#f6f3ee}
-#view[open]{display:flex;align-items:center;justify-content:center}
-#view figure{margin:0;text-align:center}
-#view img{display:block;margin:auto;max-width:92vw;max-height:82vh;max-height:82dvh}
-#view figcaption{margin-top:.75rem}
-#view button{position:absolute;background:rgba(0,0,0,.6);color:#f6f3ee;border:1px solid #f6f3ee;width:44px;height:44px;font-size:1.8rem;line-height:1;cursor:pointer}
-#view button:hover{background:#b3112e;border-color:#b3112e}
-#view .x{top:1rem;right:1rem}
-#view .prev{left:.75rem;bottom:1rem}
-#view .next{right:.75rem;bottom:1rem}
-body:has(#view[open]){overflow:hidden}
-#grid a{border-width:6px}
-</style></head><body><header><div class="wrap bar"><a class="logo" href="index.html">Tanjim Hassan</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button><nav id="nav"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="activities.html">Activities</a><a href="gallery.html" aria-current=page>Photography</a><a href="contact.html">Contact</a></nav></div></header><main><div class="banner"><div class="wrap"><h1>Photography</h1><p>Frames from outside the lab. Choose a photograph to view it.</p><a class="btn" href="https://www.flickr.com/photos/tanjimshafi/">See all on Flickr</a></div></div><section class="dark"><div class="wrap grid" id="grid"></div></section><script src="photos.js"></script>
-<dialog id="view" aria-label="Photo viewer">
-  <button class="x" aria-label="Close">&times;</button>
-  <button class="prev" aria-label="Previous photo">&#8249;</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="next" aria-label="Next photo">&#8250;</button>
-</dialog>
-<script>
-const list = PHOTOS.filter(p => p.img);
-const pic = view.querySelector("img"), cap = view.querySelector("figcaption");
-let at = 0;
-function show(i) {
-  at = (i + list.length) % list.length;
-  const p = list[at];
-  pic.src = p.img;
-  pic.alt = p.title || "Photograph " + (at + 1);
-  cap.innerHTML = "";
-  const a = document.createElement("a");
-  a.href = p.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "View on Flickr";
-  cap.append(p.title ? p.title + " · " : "", a);
-}
-list.forEach((p, i) => {
-  const a = document.createElement("a");
-  a.href = p.link;
-  const img = new Image();
-  img.src = p.img; img.alt = p.title || "Photograph " + (i + 1); img.loading = "lazy";
-  a.append(img);
-  if (p.title) { const s = document.createElement("span"); s.textContent = p.title; a.append(s); }
-  a.onclick = e => { e.preventDefault(); show(i); view.showModal(); };
-  grid.append(a);
-});
-view.querySelector(".x").onclick = () => view.close();
-view.querySelector(".prev").onclick = () => show(at - 1);
-view.querySelector(".next").onclick = () => show(at + 1);
-view.onclick = e => { if (e.target === view) view.close(); };
-view.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); };
-</script></main><footer><div class="wrap"><div class="fcols"><div><p class="logo">Tanjim Hassan</p><p>Computational biology, single-cell omics and photography from Dhaka, Bangladesh.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="activities.html">Activities</a><a href="gallery.html">Photography</a><a href="contact.html">Contact</a></div><div><h3>Connect</h3><a href="https://github.com/asmtanjimhassan">GitHub</a><a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a><a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a><a href="mailto:asmtanjimhassan@gmail.com">Email</a></div></div><div class="fbase"><span>© 2026 A. S. M. Tanjim Hassan</span><a href="#">Back to top</a></div></div></footer><script>menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Photography | A. S. M. Tanjim Hassan</title>
+    <link rel="icon" href="favicon.svg" />
+    <meta property="og:title" content="Photography | A. S. M. Tanjim Hassan" />
+    <meta
+      property="og:description"
+      content="Computational biology, single-cell omics and photography."
+    />
+    <meta property="og:image" content="https://asmtanjimhassan.github.io/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #view {
+        border: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        background: rgba(0, 0, 0, 0.96);
+        color: #f6f3ee;
+      }
+      #view[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #view figure {
+        margin: 0;
+        text-align: center;
+      }
+      #view img {
+        display: block;
+        margin: auto;
+        max-width: 92vw;
+        max-height: 82vh;
+        max-height: 82dvh;
+      }
+      #view figcaption {
+        margin-top: 0.75rem;
+      }
+      #view button {
+        position: absolute;
+        background: rgba(0, 0, 0, 0.6);
+        color: #f6f3ee;
+        border: 1px solid #f6f3ee;
+        width: 44px;
+        height: 44px;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      #view button:hover {
+        background: #b3112e;
+        border-color: #b3112e;
+      }
+      #view .x {
+        top: 1rem;
+        right: 1rem;
+      }
+      #view .prev {
+        left: 0.75rem;
+        bottom: 1rem;
+      }
+      #view .next {
+        right: 0.75rem;
+        bottom: 1rem;
+      }
+      body:has(#view[open]) {
+        overflow: hidden;
+      }
+      /* Photo frames: thickness, then hover colour */
+      #grid a {
+        border-width: 6px;
+      }
+      #grid a:hover,
+      #grid a:focus-visible {
+        border-color: #f2c200;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="index.html">Tanjim Hassan</a
+        ><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+          <i></i><i></i><i></i>
+        </button>
+        <nav id="nav">
+          <a href="index.html">Home</a><a href="projects.html">Projects</a
+          ><a href="awards.html">Awards</a><a href="activities.html">Activities</a
+          ><a href="gallery.html" aria-current="page">Photography</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="banner">
+        <div class="wrap">
+          <h1>Photography</h1>
+          <p>Frames from outside the lab. Choose a photograph to view it.</p>
+          <a class="btn" href="https://www.flickr.com/photos/tanjimshafi/">See all on Flickr</a>
+        </div>
+      </div>
+      <section class="dark"><div class="wrap grid" id="grid"></div></section>
+      <script src="photos.js"></script>
+      <dialog id="view" aria-label="Photo viewer">
+        <button class="x" aria-label="Close">&times;</button>
+        <button class="prev" aria-label="Previous photo">&#8249;</button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button class="next" aria-label="Next photo">&#8250;</button>
+      </dialog>
+      <script>
+        const list = PHOTOS.filter((p) => p.img);
+        const pic = view.querySelector("img"),
+          cap = view.querySelector("figcaption");
+        let at = 0;
+        function show(i) {
+          at = (i + list.length) % list.length;
+          const p = list[at];
+          pic.src = p.img;
+          pic.alt = p.title || "Photograph " + (at + 1);
+          cap.innerHTML = "";
+          const a = document.createElement("a");
+          a.href = p.link;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "View on Flickr";
+          cap.append(p.title ? p.title + " · " : "", a);
+        }
+        list.forEach((p, i) => {
+          const a = document.createElement("a");
+          a.href = p.link;
+          const img = new Image();
+          img.src = p.img;
+          img.alt = p.title || "Photograph " + (i + 1);
+          img.loading = "lazy";
+          a.append(img);
+          if (p.title) {
+            const s = document.createElement("span");
+            s.textContent = p.title;
+            a.append(s);
+          }
+          a.onclick = (e) => {
+            e.preventDefault();
+            show(i);
+            view.showModal();
+          };
+          grid.append(a);
+        });
+        view.querySelector(".x").onclick = () => view.close();
+        view.querySelector(".prev").onclick = () => show(at - 1);
+        view.querySelector(".next").onclick = () => show(at + 1);
+        view.onclick = (e) => {
+          if (e.target === view) view.close();
+        };
+        view.onkeydown = (e) => {
+          if (e.key === "ArrowLeft") show(at - 1);
+          if (e.key === "ArrowRight") show(at + 1);
+        };
+      </script>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="fcols">
+          <div>
+            <p class="logo">Tanjim Hassan</p>
+            <p>Computational biology, single-cell omics and photography from Dhaka, Bangladesh.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="index.html">Home</a><a href="projects.html">Projects</a
+            ><a href="awards.html">Awards</a><a href="activities.html">Activities</a
+            ><a href="gallery.html">Photography</a><a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <h3>Connect</h3>
+            <a href="https://github.com/asmtanjimhassan">GitHub</a
+            ><a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a
+            ><a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a
+            ><a href="mailto:asmtanjimhassan@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="fbase">
+          <span>© 2026 A. S. M. Tanjim Hassan</span><a href="#">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+    </script>
+  </body>
+</html>
