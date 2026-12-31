@@ -18,3 +18,8 @@
 .meta, figcaption { font-size: .9rem; color: #57524c; }
 .cover { margin: 1.5rem 0 2rem; }
 .refs { font-size: .93rem; margin-bottom: 2rem; }
+.scroll { overflow-x: auto; margin: 1rem 0 2rem; }
+.post table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .92rem; }
+.post th, .post td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+.post tr:first-child th { border-bottom: 2px solid var(--red); }
+.post ol li { margin-bottom: .6rem; }
