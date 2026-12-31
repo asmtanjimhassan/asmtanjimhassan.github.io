@@ -33,14 +33,20 @@
           `class="job" style="offset-path:path('M140 200C240 200 240 ${y + 35} 350 ${y + 35}');animation-delay:-${i * .6 + n * .2}s"`)).join("")
       ).join("") + rect(60, 160, 80, 80, W) + text(100, 268, "scheduler") + text(440, 378, "HPC nodes"),
 
-    // a mixed cloud of cells separates into clusters
-    scrna: () => list(150).map(i => {
-      const k = i % 4, c = [[150, 120], [440, 110], [190, 290], [430, 285]][k];
-      const a = i * 2.4, r = 6 + (i % 37) * 1.6;
-      const x = c[0] + Math.cos(a) * r, y = c[1] + Math.sin(a) * r * .8;
-      const mx = 300 + Math.cos(i * 1.7) * (i % 41) * 4, my = 200 + Math.sin(i * 1.7) * (i % 43) * 3;
-      return dot(x, y, 5, [R, W, G, "#7d0b20"][k], `class="cell" style="--x:${mx - x}px;--y:${my - y}px"`);
-    }).join(""),
+    // expression of one marker gene across cell types, as violins with cells
+    scrna: () => line("M60 40V330H560") +
+      [["T", 250, 30], ["NK", 215, 36], ["B", 120, 28], ["Mono", 100, 40], ["Epi", 290, 18]].map(([name, mid, spread], i) => {
+        const x = 110 + i * 100;
+        const width = y => 36 * Math.exp(-(((y - mid) / spread) ** 2)) + 16 * Math.exp(-(((y - 305) / 14) ** 2)) + 1;
+        const ys = list(61).map(k => 45 + k * 4.75);
+        const shape = "M" + ys.map(y => `${x - width(y)} ${y}`).join("L") + "L" +
+          ys.slice().reverse().map(y => `${x + width(y)} ${y}`).join("L") + "Z";
+        return `<path d="${shape}" fill="${i % 2 ? G : R}" class="violin" ${delay(i * .3)}/>` +
+          list(26).map(k => {
+            const y = k % 4 ? mid + Math.sin(k * 2.7) * spread : 305 + Math.sin(k) * 14;
+            return dot(x + Math.sin(k * 5.1) * width(y) * .7, y, 2.5, W, `class="jitter" ${delay(k * .13)}`);
+          }).join("") + text(x, 355, name);
+      }).join("") + text(300, 388, "gene expression by cell type", W),
 
     // files travel from your computer through a tunnel to another device
     "go-tunnel": () => list(6).map(i => `<ellipse cx="${200 + i * 40}" cy="200" rx="24" ry="70" fill="none" stroke="${i % 2 ? R : G}" stroke-width="2" class="pulse" ${delay(i * .25)}/>`).join("") +

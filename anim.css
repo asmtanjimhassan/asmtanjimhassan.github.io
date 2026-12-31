@@ -9,16 +9,17 @@
 .viz .send { animation: send 2.4s linear infinite paused; }
 .viz .tick { stroke-dasharray: 36; animation: tick 4s linear infinite paused; }
 .viz .flip { transform: scaleY(1); transition: transform .7s; }
-.viz .cell { transform: translate(var(--x), var(--y)); transition: transform 1.2s ease; }
 article:hover .viz *, .viz:hover *, .viz:focus * { animation-play-state: running; }
 article:hover .viz .flip, .viz:hover .flip, .viz:focus .flip { transform: scaleY(-1); }
-article:hover .viz .cell, .viz:hover .cell, .viz:focus .cell { transform: none; }
 @media (hover: none) {
   .viz * { animation-play-state: running; }
   .viz .flip { transform: scaleY(-1); }
-  .viz .cell { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .viz * { animation: none !important; transition: none !important; } }
+.viz .violin { transform-box: fill-box; transform-origin: center; animation: violin 2.4s ease-in-out infinite alternate paused; }
+.viz .jitter { animation: jitter 1.2s ease-in-out infinite alternate paused; }
+@keyframes violin { from { transform: scaleX(1); } to { transform: scaleX(.6); } }
+@keyframes jitter { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
 @keyframes fall { from { transform: translateY(0); opacity: 1; } to { transform: translateY(220px); opacity: 0; } }
 @keyframes pulse { 50% { opacity: .35; } }
 @keyframes load { from { transform: scaleX(.15); } to { transform: scaleX(1); } }

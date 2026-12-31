@@ -121,3 +121,7 @@ h1.post{font-size:clamp(2rem,4.5vw,3.4rem)}
 .home, .dark, footer { background-image: url("bg.svg"); }
 
 a.lab { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+/* Project cards: affiliation in crimson, tools in bold black */
+.tools .who, .tools .who a { color: var(--red); font-weight: 600; }
+.tools .stack { color: var(--ink); font-weight: 700; }
