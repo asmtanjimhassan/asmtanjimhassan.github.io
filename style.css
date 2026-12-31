@@ -119,3 +119,5 @@ h1.post{font-size:clamp(2rem,4.5vw,3.4rem)}
 
 /* Faint pattern on black areas. To soften or strengthen it, edit stroke-opacity in bg.svg */
 .home, .dark, footer { background-image: url("bg.svg"); }
+
+a.lab { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }

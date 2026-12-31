@@ -22,6 +22,7 @@
     .project-meta a, .project-links a { text-underline-offset: 0.18em; }
     @media (max-width: 640px) { .wrap.story { width: min(100% - 2rem, 980px); } .story > h2:first-of-type { font-size: clamp(1.8rem, 8vw, 2.35rem); } .story p, .story ul { font-size: 1rem; line-height: 1.7; } }
   </style>
+<link rel="stylesheet" href="../../anim.css">
 </head>
 <body>
   <header><div class="wrap bar">
@@ -34,6 +35,7 @@
   <main>
     <div class="banner"><div class="wrap"><h1 class="post">Daedalus</h1></div></div>
     <section><div class="wrap story">
+<div class="viz" data-viz="daedalus"></div>
       <div class="project-meta">
         <p>St. Jude Children’s Research Hospital <span aria-hidden="true"> · </span> Memphis, Tennessee, USA</p>
         <p><a href="https://github.com/asmtanjimhassan/daedalus" target="_blank" rel="noopener noreferrer">Daedalus — GitHub repository</a></p>
@@ -64,5 +66,6 @@
       menuButton.setAttribute("aria-expanded", String(isOpen));
     });
   </script>
+<script src="../../anim.js"></script>
 </body>
 </html>
