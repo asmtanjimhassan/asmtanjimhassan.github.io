@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Single-cell RNA-seq: from tissue to cell types | A. S. M. Tanjim Hassan</title>
+  <link rel="icon" href="../../favicon.svg">
+  <meta property="og:title" content="Single-cell RNA-seq: from tissue to cell types">
+  <meta property="og:description" content="How scRNA-seq works, how it differs from bulk RNA-seq, and what it shows about fibrotic lungs.">
+  <meta property="og:image" content="https://asmtanjimhassan.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../../index.html">A. S. M. Tanjim Hassan</a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../../projects.html">Projects</a>
+        <a href="../../awards.html">Awards</a>
+        <a href="../../activities.html">Activities</a>
+        <a href="../../gallery.html">Photography</a>
+        <a href="../../blog.html" aria-current=page>Blog</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="wrap post">
+<p class="meta">1 January 2027</p>
+<h1>Single-cell RNA-seq: from tissue to cell types</h1>
+<p class="tags"><a href="../../blog.html?tag=Single-cell">Single-cell</a><a href="../../blog.html?tag=Transcriptomics">Transcriptomics</a><a href="../../blog.html?tag=Bioinformatics">Bioinformatics</a></p>
+<img class="cover" src="banner.svg" alt="">
+<p>Grind up a piece of lung, sequence its RNA and you learn which genes are active on average. You do not learn which cells were using them. Single-cell RNA sequencing (scRNA-seq) answers that second question. This post follows the path from tissue to biology, using my analysis of normal lungs and lungs with idiopathic pulmonary fibrosis (IPF).</p>
+<h2>Bulk RNA-seq: the average voice</h2>
+<p>In bulk RNA-seq, RNA from the whole sample is extracted, fragmented and converted into a cDNA library. After sequencing, the FASTQ files pass through quality control (FastQC), trimming (Trimmomatic), then alignment (HISAT2) with counting (featureCounts), or transcript quantification with Salmon.</p>
+<figure><img src="bulk-workflow.png" alt="Bulk RNA-seq workflow from tissue biopsy to gene counts" loading="lazy"><figcaption>The bulk RNA-seq workflow. Counts shown are schematic.</figcaption></figure>
+<p>It is affordable and powerful for comparing conditions. Its limit is that a change may come from cells switching genes on, or simply from there being more of one cell type.</p>
+<h2>Single-cell RNA-seq: one voice at a time</h2>
+<p>The tissue is first dissociated into a suspension. In droplet methods such as 10x Genomics Chromium, each cell meets a gel bead inside an oil droplet (a GEM). The bead carries a <strong>cell barcode</strong>, which says where a read came from, and a <strong>unique molecular identifier</strong> (UMI), which lets us count original molecules instead of PCR copies. Reverse transcription happens inside the droplet, and the cDNA is then amplified and sequenced. Plate-based methods such as Smart-seq2 take a different route, giving full-length coverage without UMIs.</p>
+<figure><img src="single-cell-workflow.png" alt="Droplet-based single-cell RNA-seq from tissue to count matrix" loading="lazy"><figcaption>Droplet-based scRNA-seq. Droplet schematic adapted from 10x Genomics [1].</figcaption></figure>
+<p>The end product is a count matrix: genes in rows, cells in columns, and a great many zeros.</p>
+<h2>From counts to cell types</h2>
+<p>I analyzed the data with Seurat [2]. The main steps were:</p>
+<ul>
+<li><strong>Quality control:</strong> removing low-quality cells, judged by measures such as detected genes and mitochondrial reads.</li>
+<li><strong>Normalization and dimensionality reduction:</strong> keeping the informative variation and compressing it.</li>
+<li><strong>Clustering:</strong> grouping cells with similar expression.</li>
+<li><strong>Annotation:</strong> naming each cluster from its marker genes.</li>
+</ul>
+<p>The lung data come from a study of collagen-producing cells in lung fibrosis [3].</p>
+<figure><img src="tsne-normal.png" alt="t-SNE of cell types in normal lung" loading="lazy"><figcaption>Normal lung. Alveolar macrophages, endothelial and epithelial cells are prominent.</figcaption></figure>
+<figure><img src="tsne-ipf.png" alt="t-SNE of cell types in IPF lung" loading="lazy"><figcaption>IPF lung. Note the distinct plasma cell, smooth muscle and fibroblast populations.</figcaption></figure>
+<p>A word of caution on reading t-SNE: nearby points are similar, but the distances between clusters and their sizes on the plot are not reliable measurements. The two maps were also computed separately, so positions should not be compared between them.</p>
+<h2>What changes in IPF fibroblasts?</h2>
+<p>IPF scars the lung. Fibroblasts are central because they lay down extracellular matrix, so I compared fibroblasts from IPF and normal samples using DESeq2 [4]. Summing counts per sample first (pseudobulk) treats each donor, not each cell, as a replicate. This avoids overstating the evidence.</p>
+<figure><img src="volcano.png" alt="Volcano plot of differential expression in fibroblasts" loading="lazy"><figcaption>IPF versus normal fibroblasts. Dashed lines mark the fold-change and significance cut-offs.</figcaption></figure>
+<p>Genes such as <em>CXCL14</em> and <em>SFRP2</em> rise, while <em>SAA1</em> falls sharply. Some hits deserve suspicion. <em>XIST</em> usually reflects the sex of the donors, and <em>IGKC</em>, an immunoglobulin gene, may come from contaminating RNA released by plasma cells.</p>
+<figure><img src="col3a1.png" alt="COL3A1 normalized counts in normal and IPF fibroblasts" loading="lazy"><figcaption>COL3A1 per sample: higher in all three IPF samples than in all three normal samples.</figcaption></figure>
+<p><em>COL3A1</em> encodes a collagen chain, and its increase fits the picture of active matrix remodeling in fibrosis. With three samples per group, it is a lead to validate, not a conclusion.</p>
+<h2>Where this technique goes next</h2>
+<p>scRNA-seq helps find rare cell populations, study immune responses, and discover biomarkers and therapeutic targets in oncology, neuroscience and developmental biology. Multimodal methods add protein or chromatin information, and spatial transcriptomics puts cells back where they were found.</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref1">Ortolano N. (2024). The next generation of single cell RNA-seq: an introduction to GEM-X technology. <a href="https://www.10xgenomics.com/blog/the-next-generation-of-single-cell-rna-seq-an-introduction-to-gem-x-technology">10x Genomics</a>.</li>
+<li id="ref2">Hao Y. et al. (2024). Dictionary learning for integrative, multimodal and scalable single-cell analysis. <em>Nature Biotechnology</em> 42, 293–304. <a href="https://doi.org/10.1038/s41587-023-01767-y">doi</a></li>
+<li id="ref3">Tsukui T. et al. (2020). Collagen-producing lung cell atlas identifies multiple subsets with distinct localization and relevance to fibrosis. <em>Nature Communications</em> 11, 1920. <a href="https://doi.org/10.1038/s41467-020-15647-5">doi</a></li>
+<li id="ref4">Love M. I., Huber W., Anders S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. <em>Genome Biology</em> 15, 550. <a href="https://doi.org/10.1186/s13059-014-0550-8">doi</a></li>
+</ol>
+<p><a class="btn alt" href="../../blog.html">Back to Blog</a></p>
+</article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div>
+          <p class="logo">A. S. M. Tanjim Hassan</p>
+          <p>Early-career researcher interested in single-cell omics, bioinformatics, immunology and cancer biology.</p><div class="social"><a href="https://www.facebook.com/shafitanjim" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h3l.5-4H14V8c0-1.2.4-2 2.1-2H18V2.4C17.6 2.3 16.5 2 15.200 2 12.3 2 10 3.700 10 7v3H7v4h3v8z"/></svg></a><a href="https://www.linkedin.com/in/asmtanjimhassan/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM5 3a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 5 3zM10 9h3.8v1.7c.6-1 1.9-2 3.8-2 3.4 0 4.4 2 4.4 5.300V21h-4v-6.200c0-1.6-.3-2.800-1.9-2.800-1.8 0-2.100 1.3-2.100 2.900V21h-4z"/></svg></a><a href="https://www.instagram.com/tanjimshafi/" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.3"/></svg></a><a href="https://github.com/asmtanjimhassan" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.55-.17.55-.38v-1.5c-2 .37-2.5-.5-2.7-.94-.09-.23-.48-.94-.82-1.1-.28-.15-.68-.52 0-.53.63 0 1.08.58 1.23.82.72 1.2 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.8-.2-3.64-.89-3.64-3.95 0-.87.31-1.6.82-2.15-.08-.2-.36-1 .08-2.1 0 0 .67-.2 2.2.82a7.4 7.4 0 0 1 4 0c1.5-1.04 2.2-.82 2.2-.82.44 1.1.16 1.9.08 2.1.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg></a></div>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="../../index.html">Home</a>
+          <a href="../../projects.html">Projects</a>
+          <a href="../../awards.html">Awards</a>
+          <a href="../../activities.html">Activities</a>
+          <a href="../../gallery.html">Photography</a>
+          <a href="../../blog.html">Blog</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <a href="https://github.com/asmtanjimhassan">GitHub</a>
+          <a href="https://www.linkedin.com/in/asmtanjimhassan">LinkedIn</a>
+          <a href="https://www.flickr.com/photos/tanjimshafi/">Flickr</a>
+          <a href="mailto:asmtanjimhassan@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="fbase">
+        <span>© 2026 A. S. M. Tanjim Hassan</span>
+        <a href="#">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))
+  </script>
+</body>
+</html>
