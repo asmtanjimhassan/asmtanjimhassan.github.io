@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css?v=6">
-  <link rel="stylesheet" href="../../blog/blog.css?v=3">
+  <link rel="stylesheet" href="../../blog/blog.css?v=5">
 </head>
 <body>
   <header>
@@ -38,42 +38,48 @@
 <p class="meta">1 January 2027</p>
 <h1>Bulk and single-cell RNA-seq: two ways to listen to genes</h1>
 <p class="tags"><a href="../../blog.html?tag=Single-cell">Single-cell</a><a href="../../blog.html?tag=Transcriptomics">Transcriptomics</a><a href="../../blog.html?tag=Bioinformatics">Bioinformatics</a></p>
-<p>Every cell in your body carries nearly the same DNA, yet a neuron and a liver cell behave very differently. The difference lies largely in which genes are switched on. RNA sequencing (RNA-seq) measures that activity [1]. Bulk RNA-seq reads a whole sample at once, while single-cell RNA-seq (scRNA-seq) reads it cell by cell.</p>
+<p>RNA sequencing (RNA-seq) has transformed the study of gene activity by measuring the transcriptome at scale [1]. The insight it offers depends on resolution: a tissue can be profiled as a whole or one cell at a time. I first learned the principles of both approaches and then began analyzing such data. This essay examines their workflows, strengths and limitations.</p>
 
-<h2>Bulk RNA-seq workflow</h2>
-<p>Think of bulk RNA-seq as recording a whole choir with one microphone. You hear the overall sound clearly, but not who is singing which note.</p>
+<h2>Bulk RNA-seq: the population average</h2>
+<p>Bulk RNA-seq measures the average transcript abundance across all the cells in a sample. The resulting profile therefore describes the sample as a whole and does not resolve the contributions of individual cell populations.</p>
 <figure><img src="bulk-workflow.png" alt="Bulk RNA-seq workflow from tissue biopsy to gene counts" loading="lazy"><figcaption>Bulk RNA-seq workflow. Illustrated by A. S. M. Tanjim Hassan.</figcaption></figure>
-<ol>
-<li><strong>Tissue biopsy.</strong> A sample is collected and either processed at once or preserved, because RNA degrades quickly.</li>
-<li><strong>RNA extraction and fragmentation.</strong> Total RNA is isolated, for example with TRIzol reagent or a column kit. Its integrity is checked, often as an RNA Integrity Number (RIN). Ribosomal RNA, which dominates total RNA, is removed, or messenger RNA is captured by its poly(A) tail. The RNA is then fragmented, typically to a few hundred bases.</li>
-<li><strong>Library preparation.</strong> Reverse transcriptase copies the RNA into more stable complementary DNA (cDNA). Adapters are added so fragments can bind the sequencer, and sample indexes let several samples share one run. PCR amplifies the library.</li>
-<li><strong>Sequencing.</strong> The sequencer reads millions of fragments and writes them to FASTQ files, which hold each sequence and a quality score for every base.</li>
-<li><strong>Quality control and trimming.</strong> FastQC reports base quality and contamination by adapters. Trimmomatic or a similar tool removes adapters and poor-quality ends.</li>
-<li><strong>Alignment and quantification.</strong> Reads can be aligned to the genome with HISAT2 and counted with featureCounts or HTSeq-count. Alternatively, Salmon estimates transcript abundance directly against the transcriptome [2]. TopHat2 appears in older pipelines but has been superseded.</li>
-<li><strong>Analysis.</strong> A count matrix feeds differential expression tools such as DESeq2 [3], followed by pathway enrichment.</li>
-</ol>
-<p><strong>Advantages:</strong> it is affordable, well established and sensitive to many genes, so it suits studies with many samples, time points or treatments.</p>
-<p><strong>Limitations:</strong> it averages over all cells. A gene may appear to rise because cells switched it on, or because cells that already express it became more numerous.</p>
+<p>The process begins with a <strong>tissue biopsy</strong>, processed promptly or preserved because RNA is susceptible to degradation. <strong>Total RNA</strong> is then extracted, for example with TRIzol reagent or a silica column, and its integrity is assessed, commonly as an RNA Integrity Number (RIN). Since ribosomal RNA dominates total RNA, it is either depleted, or polyadenylated messenger RNA is selectively captured, before fragmentation.</p>
+<p>During <strong>library preparation</strong>, reverse transcriptase converts RNA into complementary DNA (cDNA). Adapters and sample indexes are attached, and the library is amplified by PCR. <strong>Sequencing</strong> yields FASTQ files containing millions of reads with per-base quality scores.</p>
+<p>In the computational stage, read quality is assessed with FastQC, and adapters and low-quality bases are trimmed with tools such as Trimmomatic. Reads can be aligned to a reference genome with HISAT2 and counted with featureCounts or HTSeq-count, or transcript abundance can be estimated directly against the transcriptome with Salmon [2]. The resulting count matrix supports differential expression analysis with DESeq2 [3] and pathway enrichment.</p>
+<p>Bulk RNA-seq offers several advantages: it is economical, well validated, sensitive to a broad range of genes and well suited to large cohorts. Its principal limitation is that compositional and transcriptional effects are confounded. An apparent increase in a gene's expression may reflect transcriptional activation, or merely a greater proportion of the cells that already express it. Population-averaged measurements alone cannot distinguish these possibilities.</p>
 
-<h2>Single-cell RNA-seq workflow</h2>
-<p>Here every singer gets a personal microphone. The trick is to label each cell's RNA before everything is pooled.</p>
+<h2>Single-cell RNA-seq: resolving heterogeneity</h2>
+<p>scRNA-seq addresses this limitation by assigning transcripts to their cells of origin, typically through molecular barcoding before the material is pooled.</p>
 <figure><img src="single-cell-workflow.png" alt="Droplet-based single-cell RNA-seq workflow" loading="lazy"><figcaption>Droplet-based scRNA-seq workflow. Illustrated by A. S. M. Tanjim Hassan; droplet schematic adapted from 10x Genomics [4].</figcaption></figure>
-<ol>
-<li><strong>Tissue biopsy.</strong> Fresh tissue is preferred. For frozen or hard-to-dissociate samples, single nuclei can be sequenced instead.</li>
-<li><strong>Dissociation and capture.</strong> Enzymes and gentle mechanical force release single cells. Viability matters, since dying cells leak RNA. In 10x Genomics Chromium, cells, barcoded gel beads and reagents meet oil in a microfluidic chip to form droplets called GEMs [5]. Ideally each holds one bead and one cell; two cells in one droplet make a doublet. Smart-seq2 instead sorts cells into plates and reads full-length transcripts, without UMIs [6].</li>
-<li><strong>Barcoding and cDNA synthesis.</strong> The cell lyses inside its droplet. Poly(T) primers on the bead capture messenger RNA. Each primer carries a cell barcode, shared across the bead, and a unique molecular identifier (UMI), which differs between molecules. After reverse transcription, droplets are broken, and the pooled cDNA is amplified and made into a library.</li>
-<li><strong>Sequencing.</strong> On instruments such as Illumina NextSeq or NovaSeq, one read captures the barcode and UMI and the other the transcript.</li>
-<li><strong>From reads to a count matrix.</strong> Software such as Cell Ranger demultiplexes samples, maps reads, corrects barcodes and collapses reads with the same UMI, so PCR copies are not counted twice.</li>
-<li><strong>Downstream analysis.</strong> In tools such as Seurat [7], low-quality cells and doublets are filtered, data are normalized and reduced in dimension, cells are clustered, and clusters are named from marker genes. Integration, trajectory inference and differential expression can follow.</li>
-</ol>
-<p><strong>Advantages:</strong> it reveals cell types and states, finds rare populations, traces development, and shows which cells respond to disease or treatment.</p>
-<p><strong>Limitations:</strong> it costs more, captures only part of each cell's RNA, and loses information about where cells sat in the tissue. Dissociation can also stress or lose fragile cells.</p>
+<p>After <strong>biopsy</strong>, enzymatic and mechanical <strong>dissociation</strong> produces a single-cell suspension, in which viability is critical. In droplet-based platforms such as 10x Genomics Chromium, cells, barcoded gel beads and reagents are partitioned in oil into Gel Beads-in-emulsion (GEMs) [4, 5]. Occasionally two cells share a droplet, forming a doublet that must later be removed. Smart-seq2 takes a plate-based route, providing full-length transcript coverage without molecular barcodes for counting [6].</p>
+<p>Within each droplet the cell is lysed, and poly(T) primers capture messenger RNA. Each primer carries a <strong>cell barcode</strong> and a <strong>unique molecular identifier (UMI)</strong>. The first records the cell of origin and the second distinguishes original molecules from PCR duplicates. Reverse transcription, cDNA amplification and library construction follow, then sequencing on instruments such as Illumina NextSeq or NovaSeq.</p>
+<p>Software such as Cell Ranger demultiplexes the reads, aligns them, corrects barcodes and collapses UMIs into a sparse gene-by-cell matrix. In tools such as Seurat [7], low-quality cells are filtered, the data are normalized and reduced in dimensionality, and cells are clustered and annotated using marker genes. These steps resolve the expression matrix into biologically interpretable cell populations.</p>
+<p>The principal advantage of scRNA-seq is its resolution: it identifies cell types and states, exposes rare populations, traces developmental trajectories and reveals which cells respond to disease. Its limitations include higher cost, incomplete transcript capture, dissociation-induced stress and loss of spatial context.</p>
 
-<h2>Side by side</h2>
+<h2>Downstream analysis in the Seurat ecosystem</h2>
+<p>Seurat stores counts, metadata and results in a single object, which also serves as the starting point for many companion tools [7].</p>
+<h3>Quality control and doublets</h3>
+<p>Cells are filtered by the number of detected genes, total UMI counts and the percentage of mitochondrial reads. Thresholds depend on the tissue. Suspected doublets can be flagged with DoubletFinder [8].</p>
+<h3>Normalization, reduction and clustering</h3>
+<p>Counts are normalized with <code>NormalizeData</code> or modeled with <code>SCTransform</code>. Highly variable genes are selected and scaled, then summarized by principal component analysis. A nearest-neighbor graph is built on the leading components, communities are detected at a chosen resolution, and UMAP provides a two-dimensional view. Cell cycle scoring can reveal whether proliferation influences the clustering.</p>
+<h3>Integration and batch correction</h3>
+<p>Differences between donors or runs can confound biological variation. Seurat’s anchor-based integration, or Harmony [9], aligns shared cell states. Corrected values guide clustering, while differential testing should return to the original counts.</p>
+<h3>Cell type annotation</h3>
+<p><code>FindAllMarkers</code> identifies genes that distinguish each cluster, which are compared with known markers. Reference-based methods such as SingleR [10] or Azimuth assist, although the assigned labels require manual verification.</p>
+<h3>Differential expression and pathways</h3>
+<p>To compare conditions, counts are summed by donor and cell type with <code>AggregateExpression</code> and tested with DESeq2, so that donors serve as replicates. Enrichment analysis, for example with clusterProfiler, links the genes to pathways. Changes in cell type proportions and gene module scores add further perspectives.</p>
+<h3>Trajectory inference</h3>
+<p>Monocle3 [11] or Slingshot orders cells along a continuum such as differentiation or activation. This “pseudotime” is an inferred ordering, not measured time, and its starting point must be justified biologically.</p>
+<h3>Cell–cell communication</h3>
+<p>CellChat [12] infers signaling from ligand and receptor expression across cell types, while NicheNet [13] links ligands to target gene responses in receiving cells. These inferences are predictive: expression data alone do not establish physical contact or active signaling.</p>
+<h3>Multimodal and spatial data</h3>
+<p>Weighted nearest neighbor analysis combines RNA with surface protein or chromatin accessibility, the latter often processed with Signac. Seurat can also map single-cell references onto spatial transcriptomics data.</p>
+
+<h2>A comparison</h2>
 <div class="scroll"><table><tr><th></th><th>Bulk RNA-seq</th><th>scRNA-seq</th></tr><tr><th>Question answered</th><td>What is the average expression in this sample?</td><td>Which cells express which genes?</td></tr><tr><th>Starting material</th><td>Total RNA from tissue or cells</td><td>Live single cells or isolated nuclei</td></tr><tr><th>Output</th><td>Gene × sample counts</td><td>Gene × cell counts, mostly zeros</td></tr><tr><th>Genes detected</th><td>Broad and sensitive</td><td>Fewer per cell; many transcripts are missed</td></tr><tr><th>Rare cell types</th><td>Hidden in the average</td><td>Can be identified</td></tr><tr><th>Cost and effort</th><td>Lower</td><td>Higher</td></tr><tr><th>Statistics</th><td>Samples are replicates</td><td>Donors, not cells, are replicates</td></tr><tr><th>Typical use</th><td>Comparing conditions across many samples</td><td>Cell atlases and heterogeneity</td></tr></table></div>
 
-<h2>Which should you choose?</h2>
-<p>Let the question decide. To compare treated and control samples across many replicates, bulk RNA-seq is usually the efficient choice. To learn which cell types are involved, choose scRNA-seq. Studies often combine them: single-cell data to discover the populations, and bulk data to test a signature in a larger cohort. If location matters, spatial transcriptomics is the natural next step.</p>
+<h2>Choosing an approach</h2>
+<p>The biological question should guide the choice. For comparing conditions across many replicates, bulk RNA-seq is usually efficient. For determining which cell populations drive a difference, scRNA-seq is preferable. The two are complementary: single-cell data can reveal a population, and bulk data can test its signature in a larger cohort. Spatial transcriptomics extends this progression by returning measurements to their place in the tissue.</p>
 
 <h2>References</h2>
 <ol class="refs">
@@ -84,6 +90,12 @@
 <li>Zheng G. X. Y. et al. (2017). Massively parallel digital transcriptional profiling of single cells. <em>Nature Communications</em> 8, 14049.</li>
 <li>Picelli S. et al. (2013). Smart-seq2 for sensitive full-length transcriptome profiling in single cells. <em>Nature Methods</em> 10, 1096–1098.</li>
 <li>Hao Y. et al. (2024). Dictionary learning for integrative, multimodal and scalable single-cell analysis. <em>Nature Biotechnology</em> 42, 293–304.</li>
+<li>McGinnis C. S. et al. (2019). DoubletFinder: doublet detection in single-cell RNA sequencing data using artificial nearest neighbors. <em>Cell Systems</em> 8, 329–337.</li>
+<li>Korsunsky I. et al. (2019). Fast, sensitive and accurate integration of single-cell data with Harmony. <em>Nature Methods</em> 16, 1289–1296.</li>
+<li>Aran D. et al. (2019). Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage. <em>Nature Immunology</em> 20, 163–172.</li>
+<li>Cao J. et al. (2019). The single-cell transcriptional landscape of mammalian organogenesis. <em>Nature</em> 566, 496–502.</li>
+<li>Jin S. et al. (2021). Inference and analysis of cell–cell communication using CellChat. <em>Nature Communications</em> 12, 1088.</li>
+<li>Browaeys R., Saelens W., Saeys Y. (2020). NicheNet: modeling intercellular communication by linking ligands to target genes. <em>Nature Methods</em> 17, 159–162.</li>
 </ol>
 <p><a class="btn alt" href="../../blog.html">Back to Blog</a></p>
 </article>
