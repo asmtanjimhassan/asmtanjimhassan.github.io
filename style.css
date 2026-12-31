@@ -125,3 +125,18 @@ a.lab { text-decoration: underline; text-decoration-color: var(--red); text-unde
 /* Project cards: affiliation in crimson, tools in bold black */
 .tools .who, .tools .who a { color: var(--red); font-weight: 600; }
 .tools .stack { color: var(--ink); font-weight: 700; }
+
+/* Tighter vertical spacing on inner pages */
+section { padding-block: clamp(2rem, 4vw, 3rem); }
+.banner { padding-block: 2.5rem 2rem; }
+.post { padding-block: 2rem; }
+footer { padding-block: 2.5rem 1.5rem; }
+.fcols { padding-bottom: 1.5rem; }
+
+/* Social icons */
+.social { display: flex; gap: .6rem; margin-top: 1rem; text-shadow: none; }
+.social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #55514c; border-radius: 50%; color: #f6f3ee; transition: .25s; }
+.social a:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+.social svg { width: 18px; height: 18px; }
+footer .social a { padding: 0; }
+@media (max-width: 1180px), (hover: none) { .home .social { justify-content: center; } }
